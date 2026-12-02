@@ -1,0 +1,10 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Arduino build output
+build/
+*.hex
+
+# Editor
+.vscode/
