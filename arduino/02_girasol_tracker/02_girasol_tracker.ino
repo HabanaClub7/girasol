@@ -23,7 +23,7 @@
 // ---- pins ----
 const int LDR_LEFT_PIN   = A0;
 const int LDR_RIGHT_PIN  = A1;
-const int THERMISTOR_PIN = A2;
+const int THERMISTOR_PIN = A3;
 const int SERVO_PIN      = 9;
 
 // ---- tuning values ----
