@@ -196,7 +196,7 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 720,
+        "x": 800,
         "y": 300,
         "wires": []
     },
@@ -212,7 +212,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 320,
+        "x": 280,
         "y": 300,
         "wires": [
             [
@@ -220,7 +220,10 @@
                 "5297546737ba5cb2",
                 "5faf6ef7c0144928",
                 "847e8bc9577a50d8",
-                "f45ffb1dbf11053e"
+                "f45ffb1dbf11053e",
+                "2b2f53b89161a4c3",
+                "a7d89ca0d192cdcb",
+                "19d93ea5a11ad868"
             ]
         ]
     },
@@ -243,7 +246,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 500,
+        "x": 540,
         "y": 300,
         "wires": [
             [
@@ -276,7 +279,7 @@
         "seg2": "",
         "diff": false,
         "className": "",
-        "x": 690,
+        "x": 790,
         "y": 220,
         "wires": []
     },
@@ -306,8 +309,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 500,
-        "y": 520,
+        "x": 700,
+        "y": 500,
         "wires": [
             [
                 "ed0263c81b70e193"
@@ -340,8 +343,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 500,
-        "y": 420,
+        "x": 580,
+        "y": 400,
         "wires": [
             [
                 "ed0263c81b70e193"
@@ -386,7 +389,7 @@
         "outputs": 1,
         "useDifferentColor": false,
         "className": "",
-        "x": 770,
+        "x": 910,
         "y": 420,
         "wires": [
             []
@@ -452,18 +455,20 @@
         "type": "function",
         "z": "969cc88119af4a12",
         "name": "Stats",
-        "func": "const d = msg.payload;                 // { left, right, temp, angle }\nconst light = (d.left + d.right) / 2;  // overall light level\n\n// moving average over the last N readings\nconst N = 20;\nlet buf = context.get(\"buf\") || [];\nbuf.push(light);\nif (buf.length > N) buf.shift();\ncontext.set(\"buf\", buf);\n\nlet sum = 0;\nfor (const v of buf) sum += v;\nconst avgLight = Math.round(sum / buf.length);\n\n// maximum light seen so far\nlet maxLight = context.get(\"maxLight\") || 0;\nif (light > maxLight) maxLight = light;\ncontext.set(\"maxLight\", maxLight);\n\nreturn [ { payload: avgLight }, { payload: Math.round(maxLight) } ];",
-        "outputs": 1,
+        "func": "// reset command from the dashboard button\nif (msg.topic === \"reset\") {\n    context.set(\"buf\", []);\n    context.set(\"maxLight\", 0);\n    return [ { payload: 0 }, { payload: 0 } ];\n}\n\nconst d = msg.payload;                 // { left, right, temp, angle }\nconst light = (d.left + d.right) / 2;  // overall light level\n\n// moving average over the last N readings\nconst N = 20;\nlet buf = context.get(\"buf\") || [];\nbuf.push(light);\nif (buf.length > N) buf.shift();\ncontext.set(\"buf\", buf);\n\nlet sum = 0;\nfor (const v of buf) sum += v;\nconst avgLight = Math.round(sum / buf.length);\n\n// maximum light seen so far\nlet maxLight = context.get(\"maxLight\") || 0;\nif (light > maxLight) maxLight = light;\ncontext.set(\"maxLight\", maxLight);\n\nreturn [ { payload: avgLight }, { payload: Math.round(maxLight) } ];",
+        "outputs": 2,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 370,
-        "y": 100,
+        "x": 810,
+        "y": 640,
         "wires": [
             [
-                "b75584693378fb73",
+                "b75584693378fb73"
+            ],
+            [
                 "36fbc7e7ac5c460f"
             ]
         ]
@@ -485,8 +490,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 550,
-        "y": 40,
+        "x": 990,
+        "y": 560,
         "wires": []
     },
     {
@@ -506,12 +511,122 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 540,
-        "y": 100,
+        "x": 960,
+        "y": 720,
         "wires": []
     },
     {
-        "id": "362865fd832bc7f6",
+        "id": "2b2f53b89161a4c3",
+        "type": "ui_button",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset max",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "reset",
+        "topicType": "str",
+        "x": 590,
+        "y": 660,
+        "wires": [
+            [
+                "f45ffb1dbf11053e"
+            ]
+        ]
+    },
+    {
+        "id": "a7d89ca0d192cdcb",
+        "type": "function",
+        "z": "969cc88119af4a12",
+        "name": "Light Left",
+        "func": "const raw = msg.payload.left;\nconst pct = Math.round(raw / 1023 * 100);\nmsg.payload = raw + \" (\" + pct + \"%)\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 760,
+        "wires": [
+            [
+                "b5afbc677f652629"
+            ]
+        ]
+    },
+    {
+        "id": "19d93ea5a11ad868",
+        "type": "function",
+        "z": "969cc88119af4a12",
+        "name": "Light Right",
+        "func": "const raw = msg.payload.right;\nconst pct = Math.round(raw / 1023 * 100);\nmsg.payload = raw + \" (\" + pct + \"%)\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 840,
+        "wires": [
+            [
+                "b74f5ca92ef6e8be"
+            ]
+        ]
+    },
+    {
+        "id": "b5afbc677f652629",
+        "type": "ui_text",
+        "z": "969cc88119af4a12",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light left",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 680,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "b74f5ca92ef6e8be",
+        "type": "ui_text",
+        "z": "969cc88119af4a12",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light right",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 680,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "6a927437bdb7c0e3",
         "type": "global-config",
         "env": [],
         "modules": {
