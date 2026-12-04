@@ -218,7 +218,9 @@
             [
                 "23e777878d7e2866",
                 "5297546737ba5cb2",
-                "5faf6ef7c0144928"
+                "5faf6ef7c0144928",
+                "847e8bc9577a50d8",
+                "f45ffb1dbf11053e"
             ]
         ]
     },
@@ -274,7 +276,7 @@
         "seg2": "",
         "diff": false,
         "className": "",
-        "x": 630,
+        "x": 690,
         "y": 220,
         "wires": []
     },
@@ -391,7 +393,125 @@
         ]
     },
     {
-        "id": "d3431655281733d3",
+        "id": "847e8bc9577a50d8",
+        "type": "change",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.angle",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 160,
+        "wires": [
+            [
+                "a05bace32b5892a8"
+            ]
+        ]
+    },
+    {
+        "id": "a05bace32b5892a8",
+        "type": "ui_gauge",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Servo angle",
+        "label": "º",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "180",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 730,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "f45ffb1dbf11053e",
+        "type": "function",
+        "z": "969cc88119af4a12",
+        "name": "Stats",
+        "func": "const d = msg.payload;                 // { left, right, temp, angle }\nconst light = (d.left + d.right) / 2;  // overall light level\n\n// moving average over the last N readings\nconst N = 20;\nlet buf = context.get(\"buf\") || [];\nbuf.push(light);\nif (buf.length > N) buf.shift();\ncontext.set(\"buf\", buf);\n\nlet sum = 0;\nfor (const v of buf) sum += v;\nconst avgLight = Math.round(sum / buf.length);\n\n// maximum light seen so far\nlet maxLight = context.get(\"maxLight\") || 0;\nif (light > maxLight) maxLight = light;\ncontext.set(\"maxLight\", maxLight);\n\nreturn [ { payload: avgLight }, { payload: Math.round(maxLight) } ];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 100,
+        "wires": [
+            [
+                "b75584693378fb73",
+                "36fbc7e7ac5c460f"
+            ]
+        ]
+    },
+    {
+        "id": "b75584693378fb73",
+        "type": "ui_text",
+        "z": "969cc88119af4a12",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Average light",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 550,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "36fbc7e7ac5c460f",
+        "type": "ui_text",
+        "z": "969cc88119af4a12",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Max light",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 540,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "362865fd832bc7f6",
         "type": "global-config",
         "env": [],
         "modules": {
