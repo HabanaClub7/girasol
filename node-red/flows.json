@@ -223,7 +223,8 @@
                 "f45ffb1dbf11053e",
                 "2b2f53b89161a4c3",
                 "a7d89ca0d192cdcb",
-                "19d93ea5a11ad868"
+                "19d93ea5a11ad868",
+                "e2a50dfced8b40c5"
             ]
         ]
     },
@@ -626,7 +627,48 @@
         "wires": []
     },
     {
-        "id": "6a927437bdb7c0e3",
+        "id": "e2a50dfced8b40c5",
+        "type": "function",
+        "z": "969cc88119af4a12",
+        "name": "Light alert",
+        "func": "const d = msg.payload;\nconst light = (d.left + d.right) / 2;\nconst THRESHOLD = 300;            // low-light limit\nif (light < THRESHOLD) {\n    msg.payload = { text: \"Low light\", cls: \"statusLow\" };\n} else {\n    msg.payload = { text: \"Good light\", cls: \"statusGood\" };\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1040,
+        "wires": [
+            [
+                "3add580d37f8ebfa"
+            ]
+        ]
+    },
+    {
+        "id": "3add580d37f8ebfa",
+        "type": "ui_template",
+        "z": "969cc88119af4a12",
+        "group": "4b9f902d1a0cf1bf",
+        "name": "",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "format": "<p style=\"font-weight:bold\">Status: {{msg.payload.text}}</p>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 580,
+        "y": 1040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3278fd001b4212fd",
         "type": "global-config",
         "env": [],
         "modules": {
