@@ -2,14 +2,16 @@
   Girasol - Solar Tracker
   File:    02_girasol_tracker.ino
   Purpose: Follow the brightest light with a servo using two LDRs, read the
-           panel temperature with a thermistor, send readings to Node-RED, and
-           accept commands back from Node-RED (auto/manual mode, manual angle).
+           panel temperature with a thermistor, send readings to Node-RED,
+           accept commands back from Node-RED (auto/manual mode, manual angle),
+           and let the user steer the panel by hand with a joystick.
 
   Wiring (voltage dividers for the analog sensors):
     LDR left   : 5V --- LDR --- (A0) --- 10k --- GND      -> read on A0
     LDR right  : 5V --- LDR --- (A1) --- 10k --- GND      -> read on A1
     Thermistor : 5V --- thermistor --- (A3) --- 10k --- GND -> read on A3
     Servo      : orange = signal -> D9 , red = 5V , brown = GND
+    Joystick   : +5V -> 5V , GND -> GND , VRx -> A4  (VRy and SW not used)
 
   Serial OUT (to Node-RED), one line every SEND_MS:
     DATA,<ldrLeft>,<ldrRight>,<tempC>,<angle>
@@ -28,13 +30,15 @@
 const int LDR_LEFT_PIN   = A0;
 const int LDR_RIGHT_PIN  = A1;
 const int THERMISTOR_PIN = A3;
+const int JOYSTICK_X_PIN = A4;        // joystick left/right axis
 const int SERVO_PIN      = 9;
 
 // ---- tuning values ----
 const int DEADZONE = 15;              // ignore tiny differences between the LDRs
 const int STEP     = 2;               // degrees the servo moves per correction
 const unsigned long SEND_MS = 300;    // how often we send data to Node-RED
-const unsigned long MOVE_MS = 40;     // how often we adjust the servo
+const unsigned long MOVE_MS = 40;     // how often we adjust the servo (auto)
+const unsigned long JOY_MS  = 30;     // how often we read the joystick
 
 Servo panel;
 int angle = 90;                       // current servo angle (0-180)
@@ -42,6 +46,7 @@ bool autoMode = true;                 // auto = follow light, manual = fixed ang
 String inBuffer = "";                 // builds up one incoming command line
 unsigned long lastSend = 0;
 unsigned long lastMove = 0;
+unsigned long lastJoy  = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -51,6 +56,7 @@ void setup() {
 
 void loop() {
   readCommands();                     // commands coming from Node-RED
+  readJoystick();                     // physical manual control
   if (autoMode) trackLight();         // only auto-track when in auto mode
   sendData();                         // report readings to Node-RED
 }
@@ -80,6 +86,23 @@ void handleCommand(String line) {
   }
 }
 
+// Lets the user steer the panel by hand with the joystick.
+// Only active in manual mode, so the dashboard switch stays in sync.
+void readJoystick() {
+  if (autoMode) return;                 // in auto mode the light tracking is in charge
+  if (millis() - lastJoy < JOY_MS) return;
+  lastJoy = millis();
+
+  int x = analogRead(JOYSTICK_X_PIN);   // 0-1023, centered around 512
+  if (x < 400) {                        // pushed left
+    angle = constrain(angle - STEP, 0, 180);
+    panel.write(angle);
+  } else if (x > 600) {                 // pushed right
+    angle = constrain(angle + STEP, 0, 180);
+    panel.write(angle);
+  }
+}
+
 // Turns the panel a little toward whichever side has more light.
 void trackLight() {
   if (millis() - lastMove < MOVE_MS) return;
@@ -90,8 +113,8 @@ void trackLight() {
   int diff  = left - right;
 
   if (abs(diff) > DEADZONE) {
-    if (diff > 0) angle -= STEP;      // more light on the left  -> turn left
-    else          angle += STEP;      // more light on the right -> turn right
+    if (diff > 0) angle -= STEP;        // more light on the left  -> turn left
+    else          angle += STEP;        // more light on the right -> turn right
     angle = constrain(angle, 0, 180);
     panel.write(angle);
   }

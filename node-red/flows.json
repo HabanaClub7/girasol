@@ -726,7 +726,7 @@
         "name": "",
         "serial": "13ebcd775bc9f922",
         "x": 490,
-        "y": 1040,
+        "y": 1060,
         "wires": []
     },
     {
@@ -755,8 +755,8 @@
         "offcolor": "",
         "animate": false,
         "className": "",
-        "x": 200,
-        "y": 1020,
+        "x": 440,
+        "y": 1160,
         "wires": [
             [
                 "8c4eb7cf9396e4bb"
@@ -782,8 +782,8 @@
         "max": "180",
         "step": "5",
         "className": "",
-        "x": 200,
-        "y": 1140,
+        "x": 120,
+        "y": 1060,
         "wires": [
             [
                 "c79d2b2c46c6dc35"
@@ -802,8 +802,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 370,
-        "y": 1140,
+        "x": 310,
+        "y": 1060,
         "wires": [
             [
                 "8c4eb7cf9396e4bb"
@@ -811,7 +811,7 @@
         ]
     },
     {
-        "id": "3566b3db0237e02d",
+        "id": "b01f2cedba4578ab",
         "type": "global-config",
         "env": [],
         "modules": {
