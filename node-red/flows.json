@@ -631,15 +631,15 @@
         "type": "function",
         "z": "969cc88119af4a12",
         "name": "Light alert",
-        "func": "const d = msg.payload;\nconst light = (d.left + d.right) / 2;\nconst THRESHOLD = 300;            // low-light limit\nif (light < THRESHOLD) {\n    msg.payload = { text: \"Low light\", cls: \"statusLow\" };\n} else {\n    msg.payload = { text: \"Good light\", cls: \"statusGood\" };\n}\nreturn msg;",
+        "func": "const d = msg.payload;\nconst light = (d.left + d.right) / 2;\nconst THRESHOLD = flow.get(\"threshold\") || 300;   // from the dashboard slider\nif (light < THRESHOLD) {\n    msg.payload = { text: \"Low light\", cls: \"statusLow\" };\n} else {\n    msg.payload = { text: \"Good light\", cls: \"statusGood\" };\n}\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 1040,
+        "x": 480,
+        "y": 960,
         "wires": [
             [
                 "3add580d37f8ebfa"
@@ -661,14 +661,66 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 580,
-        "y": 1040,
+        "x": 700,
+        "y": 960,
         "wires": [
             []
         ]
     },
     {
-        "id": "3278fd001b4212fd",
+        "id": "e2c5181f0fc9aa88",
+        "type": "ui_slider",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "label": "Low-light threshold",
+        "tooltip": "",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "600",
+        "step": "10",
+        "className": "",
+        "x": 530,
+        "y": 1140,
+        "wires": [
+            [
+                "07f1d549f576d2b4"
+            ]
+        ]
+    },
+    {
+        "id": "07f1d549f576d2b4",
+        "type": "change",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "threshold",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 810,
+        "y": 1140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fb2f7b3d9d16261e",
         "type": "global-config",
         "env": [],
         "modules": {
