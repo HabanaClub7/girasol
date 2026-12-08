@@ -148,7 +148,7 @@
         "newline": "\\n",
         "bin": "false",
         "out": "char",
-        "addchar": "",
+        "addchar": "\\n",
         "responsetimeout": 10000
     },
     {
@@ -686,7 +686,7 @@
         "max": "600",
         "step": "10",
         "className": "",
-        "x": 530,
+        "x": 710,
         "y": 1140,
         "wires": [
             [
@@ -713,14 +713,105 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 810,
+        "x": 950,
         "y": 1140,
         "wires": [
             []
         ]
     },
     {
-        "id": "fb2f7b3d9d16261e",
+        "id": "8c4eb7cf9396e4bb",
+        "type": "serial out",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "serial": "13ebcd775bc9f922",
+        "x": 490,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "6a8778c921d822eb",
+        "type": "ui_switch",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "label": "Manual mode",
+        "tooltip": "",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "MODE,MANUAL",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "MODE,AUTO",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 200,
+        "y": 1020,
+        "wires": [
+            [
+                "8c4eb7cf9396e4bb"
+            ]
+        ]
+    },
+    {
+        "id": "0fbf5289cedf43ec",
+        "type": "ui_slider",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "label": "Manual angle",
+        "tooltip": "",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "180",
+        "step": "5",
+        "className": "",
+        "x": 200,
+        "y": 1140,
+        "wires": [
+            [
+                "c79d2b2c46c6dc35"
+            ]
+        ]
+    },
+    {
+        "id": "c79d2b2c46c6dc35",
+        "type": "function",
+        "z": "969cc88119af4a12",
+        "name": "Format angle",
+        "func": "msg.payload = \"ANGLE,\" + msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 1140,
+        "wires": [
+            [
+                "8c4eb7cf9396e4bb"
+            ]
+        ]
+    },
+    {
+        "id": "3566b3db0237e02d",
         "type": "global-config",
         "env": [],
         "modules": {

@@ -2,20 +2,24 @@
   Girasol - Solar Tracker
   File:    02_girasol_tracker.ino
   Purpose: Follow the brightest light with a servo using two LDRs, read the
-           panel temperature with a thermistor, and send everything to
-           Node-RED over the serial port.
+           panel temperature with a thermistor, send readings to Node-RED, and
+           accept commands back from Node-RED (auto/manual mode, manual angle).
 
   Wiring (voltage dividers for the analog sensors):
     LDR left   : 5V --- LDR --- (A0) --- 10k --- GND      -> read on A0
     LDR right  : 5V --- LDR --- (A1) --- 10k --- GND      -> read on A1
-    Thermistor : 5V --- thermistor --- (A2) --- 10k --- GND -> read on A2
+    Thermistor : 5V --- thermistor --- (A3) --- 10k --- GND -> read on A3
     Servo      : orange = signal -> D9 , red = 5V , brown = GND
 
-  Serial output (one line every SEND_MS):
+  Serial OUT (to Node-RED), one line every SEND_MS:
     DATA,<ldrLeft>,<ldrRight>,<tempC>,<angle>
-    example: DATA,512,540,23,97
 
-  Author: Adrián Rubén Alonso Jiménez
+  Serial IN (commands from Node-RED):
+    MODE,AUTO      -> panel follows the light automatically
+    MODE,MANUAL    -> panel stays where you put it
+    ANGLE,<0-180>  -> move the panel to this angle (manual control)
+
+  Author:  Adrián Rubén Alonso Jiménez
 */
 
 #include <Servo.h>
@@ -33,7 +37,9 @@ const unsigned long SEND_MS = 300;    // how often we send data to Node-RED
 const unsigned long MOVE_MS = 40;     // how often we adjust the servo
 
 Servo panel;
-int angle = 90;                       // current servo angle (0-180), start centered
+int angle = 90;                       // current servo angle (0-180)
+bool autoMode = true;                 // auto = follow light, manual = fixed angle
+String inBuffer = "";                 // builds up one incoming command line
 unsigned long lastSend = 0;
 unsigned long lastMove = 0;
 
@@ -44,8 +50,34 @@ void setup() {
 }
 
 void loop() {
-  trackLight();   // move the panel toward the light
-  sendData();     // report the readings to Node-RED
+  readCommands();                     // commands coming from Node-RED
+  if (autoMode) trackLight();         // only auto-track when in auto mode
+  sendData();                         // report readings to Node-RED
+}
+
+// Reads command lines sent from Node-RED, character by character (non-blocking).
+void readCommands() {
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == '\n') {
+      handleCommand(inBuffer);
+      inBuffer = "";
+    } else if (c != '\r') {
+      inBuffer += c;
+    }
+  }
+}
+
+// Acts on one command: MODE,AUTO / MODE,MANUAL / ANGLE,<0-180>
+void handleCommand(String line) {
+  line.trim();
+  if (line.startsWith("MODE,")) {
+    autoMode = (line.substring(5) == "AUTO");
+  } else if (line.startsWith("ANGLE,")) {
+    int a = line.substring(6).toInt();
+    angle = constrain(a, 0, 180);
+    panel.write(angle);
+  }
 }
 
 // Turns the panel a little toward whichever side has more light.
@@ -57,10 +89,9 @@ void trackLight() {
   int right = analogRead(LDR_RIGHT_PIN);
   int diff  = left - right;
 
-  // Only move if the difference is big enough (avoids constant jitter).
   if (abs(diff) > DEADZONE) {
-    if (diff > 0) angle -= STEP;   // more light on the left  -> turn left
-    else          angle += STEP;   // more light on the right -> turn right
+    if (diff > 0) angle -= STEP;      // more light on the left  -> turn left
+    else          angle += STEP;      // more light on the right -> turn right
     angle = constrain(angle, 0, 180);
     panel.write(angle);
   }
@@ -83,10 +114,10 @@ void sendData() {
 }
 
 // Reads the thermistor and returns an approximate temperature in Celsius.
-// Uses the Beta equation for a 10k NTC thermistor (Beta = 3950, 25 C = 298.15 K).
+// Beta equation for a 10k NTC thermistor (Beta = 3950, 25 C = 298.15 K).
 int readTemperature() {
   int raw = analogRead(THERMISTOR_PIN);
-  float resistance = (1023.0 / raw - 1.0) * 10000.0;              // thermistor ohms
+  float resistance = (1023.0 / raw - 1.0) * 10000.0;
   float tempK = 1.0 / (log(resistance / 10000.0) / 3950.0 + 1.0 / 298.15);
   return (int)(tempK - 273.15);
 }
