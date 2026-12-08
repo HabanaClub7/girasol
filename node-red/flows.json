@@ -8,14 +8,6 @@
         "env": []
     },
     {
-        "id": "cfa259eef2c060c5",
-        "type": "ui_tab",
-        "name": "TAB1",
-        "icon": "dashboard",
-        "disabled": false,
-        "hidden": false
-    },
-    {
         "id": "62a129cef66b6465",
         "type": "ui_base",
         "theme": {
@@ -94,7 +86,7 @@
             }
         },
         "site": {
-            "name": "Node-RED Dashboard",
+            "name": "Girasol",
             "hideToolbar": "false",
             "allowSwipe": "false",
             "lockMenu": "false",
@@ -111,25 +103,6 @@
                 "py": 0
             }
         }
-    },
-    {
-        "id": "4f983a319c6798ce",
-        "type": "ui_tab",
-        "name": "TAB2",
-        "icon": "dashboard",
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "40a23babc48bbb71",
-        "type": "ui_group",
-        "name": "HOME",
-        "tab": "4f983a319c6798ce",
-        "order": 1,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
     },
     {
         "id": "13ebcd775bc9f922",
@@ -154,7 +127,7 @@
     {
         "id": "bf3ecc6505896363",
         "type": "ui_tab",
-        "name": "Girasol",
+        "name": "Live",
         "icon": "dashboard",
         "disabled": false,
         "hidden": false
@@ -164,6 +137,46 @@
         "type": "ui_group",
         "name": "Live",
         "tab": "bf3ecc6505896363",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "3992661546334016",
+        "type": "ui_tab",
+        "name": "STATS",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "66e4fe0695602e84",
+        "type": "ui_tab",
+        "name": "SETTINGS",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "28115b3f6e178a96",
+        "type": "ui_group",
+        "name": "Statistics",
+        "tab": "3992661546334016",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "69d0a9c487363ea4",
+        "type": "ui_group",
+        "name": "Controls",
+        "tab": "66e4fe0695602e84",
         "order": 1,
         "disp": true,
         "width": 6,
@@ -262,7 +275,7 @@
         "z": "969cc88119af4a12",
         "name": "",
         "group": "4b9f902d1a0cf1bf",
-        "order": 0,
+        "order": 6,
         "width": 0,
         "height": 0,
         "gtype": "gage",
@@ -478,8 +491,8 @@
         "id": "b75584693378fb73",
         "type": "ui_text",
         "z": "969cc88119af4a12",
-        "group": "4b9f902d1a0cf1bf",
-        "order": 3,
+        "group": "28115b3f6e178a96",
+        "order": 1,
         "width": 0,
         "height": 0,
         "name": "",
@@ -499,8 +512,8 @@
         "id": "36fbc7e7ac5c460f",
         "type": "ui_text",
         "z": "969cc88119af4a12",
-        "group": "4b9f902d1a0cf1bf",
-        "order": 4,
+        "group": "28115b3f6e178a96",
+        "order": 2,
         "width": 0,
         "height": 0,
         "name": "",
@@ -521,8 +534,8 @@
         "type": "ui_button",
         "z": "969cc88119af4a12",
         "name": "",
-        "group": "4b9f902d1a0cf1bf",
-        "order": 5,
+        "group": "28115b3f6e178a96",
+        "order": 3,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -589,7 +602,7 @@
         "type": "ui_text",
         "z": "969cc88119af4a12",
         "group": "4b9f902d1a0cf1bf",
-        "order": 6,
+        "order": 3,
         "width": 0,
         "height": 0,
         "name": "",
@@ -610,7 +623,7 @@
         "type": "ui_text",
         "z": "969cc88119af4a12",
         "group": "4b9f902d1a0cf1bf",
-        "order": 7,
+        "order": 4,
         "width": 0,
         "height": 0,
         "name": "",
@@ -652,7 +665,7 @@
         "z": "969cc88119af4a12",
         "group": "4b9f902d1a0cf1bf",
         "name": "",
-        "order": 8,
+        "order": 5,
         "width": 0,
         "height": 0,
         "format": "<p style=\"font-weight:bold\">Status: {{msg.payload.text}}</p>",
@@ -674,8 +687,8 @@
         "name": "",
         "label": "Low-light threshold",
         "tooltip": "",
-        "group": "4b9f902d1a0cf1bf",
-        "order": 9,
+        "group": "69d0a9c487363ea4",
+        "order": 3,
         "width": 0,
         "height": 0,
         "passthru": true,
@@ -736,8 +749,8 @@
         "name": "",
         "label": "Manual mode",
         "tooltip": "",
-        "group": "4b9f902d1a0cf1bf",
-        "order": 10,
+        "group": "69d0a9c487363ea4",
+        "order": 2,
         "width": 0,
         "height": 0,
         "passthru": true,
@@ -770,8 +783,8 @@
         "name": "",
         "label": "Manual angle",
         "tooltip": "",
-        "group": "4b9f902d1a0cf1bf",
-        "order": 11,
+        "group": "69d0a9c487363ea4",
+        "order": 1,
         "width": 0,
         "height": 0,
         "passthru": true,
@@ -811,7 +824,28 @@
         ]
     },
     {
-        "id": "b01f2cedba4578ab",
+        "id": "eac8e7f94e426c55",
+        "type": "ui_template",
+        "z": "969cc88119af4a12",
+        "group": "4b9f902d1a0cf1bf",
+        "name": "",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "format": "<style>\n    /* ===== Girasol theme ===== */\n\n    /* Barra superior: degradado girasol */\n    md-toolbar,\n    #mainToolbar {\n        background: linear-gradient(90deg, #E8871E 0%, #F6C244 100%) !important;\n    }\n\n    /* Títulos de los grupos en naranja girasol */\n    .nr-dashboard-theme .nr-dashboard-cardtitle {\n        color: #E8871E !important;\n        font-weight: 700 !important;\n    }\n\n    /* Tarjetas más redondeadas con sombra suave */\n    .nr-dashboard-theme .nr-dashboard-cardcontainer {\n        border-radius: 14px !important;\n        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12) !important;\n    }\n\n    /* Botones (Reset max, etc.) */\n    .nr-dashboard-theme md-card .md-button.md-raised {\n        background-color: #E8871E !important;\n        color: #ffffff !important;\n        border-radius: 8px !important;\n    }\n\n    /* Etiqueta Girasol */\n    .girasol-tag {\n        text-align: center;\n        color: #E8871E;\n        font-weight: 700;\n        font-size: 15px;\n        padding: 6px;\n    }\n</style>\n\n<div class=\"girasol-tag\">Girasol · solar tracker</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 1040,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f1c33d3505d8297b",
         "type": "global-config",
         "env": [],
         "modules": {
