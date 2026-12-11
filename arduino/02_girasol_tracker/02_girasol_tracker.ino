@@ -81,8 +81,8 @@ void handleCommand(String line) {
   line.trim();
   if (line.startsWith("MODE,")) {
     autoMode = (line.substring(5) == "AUTO");
-  } else if (line.startsWith("ANGLE,")) {
-    int a = line.substring(6).toInt();
+  } else if (line.startsWith("ANGLE,") && !autoMode) {
+    int a = line.substring(6).toInt();          // only obey a manual angle in MANUAL mode
     angle = constrain(a, 0, 180);
     panel.write(angle);
   }
