@@ -34,7 +34,7 @@ const int JOYSTICK_X_PIN = A4;        // joystick left/right axis
 const int SERVO_PIN      = 9;
 
 // ---- tuning values ----
-const int DEADZONE = 15;              // ignore tiny differences between the LDRs
+const int DEADZONE = 25;              // ignore small differences between the LDRs
 const int STEP     = 2;               // degrees the servo moves per correction
 const unsigned long SEND_MS = 300;    // how often we send data to Node-RED
 const unsigned long MOVE_MS = 40;     // how often we adjust the servo (auto)
@@ -43,6 +43,7 @@ const unsigned long JOY_MS  = 30;     // how often we read the joystick
 Servo panel;
 int angle = 90;                       // current servo angle (0-180)
 bool autoMode = true;                 // auto = follow light, manual = fixed angle
+int lightOffset = 0;                  // natural LDR difference, measured at startup
 String inBuffer = "";                 // builds up one incoming command line
 unsigned long lastSend = 0;
 unsigned long lastMove = 0;
@@ -52,6 +53,7 @@ void setup() {
   Serial.begin(9600);
   panel.attach(SERVO_PIN);
   panel.write(angle);
+  calibrateLight();                   // learn the LDR difference under even light
 }
 
 void loop() {
@@ -103,6 +105,21 @@ void readJoystick() {
   }
 }
 
+// Measures the natural difference between the two LDRs at startup, assuming the
+// light is roughly even now. The two sensors are never identical from the
+// factory, so we store this baseline and subtract it later. That way the panel
+// only reacts to a REAL change in the light, not to the sensors' own mismatch.
+void calibrateLight() {
+  long sumLeft  = 0;
+  long sumRight = 0;
+  for (int i = 0; i < 20; i++) {       // average 20 readings to smooth out noise
+    sumLeft  += analogRead(LDR_LEFT_PIN);
+    sumRight += analogRead(LDR_RIGHT_PIN);
+    delay(10);
+  }
+  lightOffset = (sumLeft - sumRight) / 20;
+}
+
 // Turns the panel a little toward whichever side has more light.
 void trackLight() {
   if (millis() - lastMove < MOVE_MS) return;
@@ -110,7 +127,7 @@ void trackLight() {
 
   int left  = analogRead(LDR_LEFT_PIN);
   int right = analogRead(LDR_RIGHT_PIN);
-  int diff  = left - right;
+  int diff  = (left - right) - lightOffset;   // compensate the sensor mismatch
 
   if (abs(diff) > DEADZONE) {
     if (diff > 0) angle -= STEP;        // more light on the left  -> turn left
