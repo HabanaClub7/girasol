@@ -225,7 +225,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 280,
+        "x": 300,
         "y": 300,
         "wires": [
             [
@@ -238,7 +238,8 @@
                 "a7d89ca0d192cdcb",
                 "19d93ea5a11ad868",
                 "e2a50dfced8b40c5",
-                "a3feb380a4615332"
+                "a3feb380a4615332",
+                "e9d624f5cdd3155c"
             ]
         ]
     },
@@ -939,7 +940,48 @@
         "wires": []
     },
     {
-        "id": "5436a1affbde7794",
+        "id": "e9d624f5cdd3155c",
+        "type": "function",
+        "z": "969cc88119af4a12",
+        "name": "Light trend",
+        "func": "const d = msg.payload;\nconst light = (d.left + d.right) / 2;\nconst prev = context.get(\"prevLight\");\ncontext.set(\"prevLight\", light);\n\nlet trend = \"Stable\";\nif (prev !== undefined) {\n    const diff = light - prev;\n    if (diff > 10) trend = \"Rising\";\n    else if (diff < -10) trend = \"Falling\";\n}\nmsg.payload = trend;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 1040,
+        "wires": [
+            [
+                "1c4e9141cc94f95e"
+            ]
+        ]
+    },
+    {
+        "id": "1c4e9141cc94f95e",
+        "type": "ui_text",
+        "z": "969cc88119af4a12",
+        "group": "28115b3f6e178a96",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light trend",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1210,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "a7e4bc3562a4796f",
         "type": "global-config",
         "env": [],
         "modules": {
