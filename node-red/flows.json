@@ -237,7 +237,8 @@
                 "2b2f53b89161a4c3",
                 "a7d89ca0d192cdcb",
                 "19d93ea5a11ad868",
-                "e2a50dfced8b40c5"
+                "e2a50dfced8b40c5",
+                "a3feb380a4615332"
             ]
         ]
     },
@@ -845,7 +846,100 @@
         ]
     },
     {
-        "id": "f1c33d3505d8297b",
+        "id": "91412660aef4fb02",
+        "type": "ui_slider",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "label": "Temperature threshold",
+        "tooltip": "",
+        "group": "69d0a9c487363ea4",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "50",
+        "step": 1,
+        "className": "",
+        "x": 1280,
+        "y": 780,
+        "wires": [
+            [
+                "a00324c32548407e"
+            ]
+        ]
+    },
+    {
+        "id": "a00324c32548407e",
+        "type": "change",
+        "z": "969cc88119af4a12",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "tempThreshold",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1630,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a3feb380a4615332",
+        "type": "function",
+        "z": "969cc88119af4a12",
+        "name": "Temp alert",
+        "func": "const d = msg.payload;\nconst temp = d.temp;\nconst THRESHOLD = flow.get(\"tempThreshold\") || 30;\nif (temp > THRESHOLD) {\n    msg.payload = \"High temperature\";\n} else {\n    msg.payload = \"Normal temperature\";\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 800,
+        "wires": [
+            [
+                "dd52a6fac6563e8c"
+            ]
+        ]
+    },
+    {
+        "id": "dd52a6fac6563e8c",
+        "type": "ui_text",
+        "z": "969cc88119af4a12",
+        "group": "4b9f902d1a0cf1bf",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Temp status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1230,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "5436a1affbde7794",
         "type": "global-config",
         "env": [],
         "modules": {
