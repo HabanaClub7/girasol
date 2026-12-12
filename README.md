@@ -25,7 +25,7 @@ whether the panel is overheating.
 - [x] An actuator that reacts to the data (servo turns the panel)
 - [x] Arduino sends data over serial, Node-RED validates it with a regex
 - [x] Dashboard with live chart + gauges
-- [x] Live statistics (average light, max light)
+- [x] Live statistics (average light, max light, light trend)
 - [x] Threshold alerts (low light, high temperature)
 - [x] Raw value (0-1023) shown next to the converted value
 - [x] 3 input components, one not seen in class (joystick)
@@ -42,9 +42,11 @@ whether the panel is overheating.
   every small jump.
 - **Max light** - the brightest level recorded since the last reset. There's a
   reset button to start measuring again.
+- **Light trend** - shows whether the light is rising, falling or stable, by
+  comparing the current reading with the previous one.
 
-These tell the user how much light the panel is actually getting and how strong
-the best moment was.
+These tell the user how much light the panel is getting, how strong the best
+moment was, and whether the light is going up or down right now.
 
 ## How to run
 
