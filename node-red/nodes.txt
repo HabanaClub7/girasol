@@ -1,0 +1,18 @@
+Extra Node-RED nodes installed for this project
+Install them from: Menu (hamburger, top-right) > Manage palette > Install
+ 
+node-red-dashboard        UI widgets used in the dashboard: gauges (servo angle,
+                          temperature), line chart (light left/right), sliders
+                          (manual angle, thresholds), switch (auto/manual mode),
+                          text outputs, tabs (Live / Stats / Settings) and the
+                          ui_template node used for the custom CSS.
+ 
+node-red-node-serialport  Serial in / serial out nodes. They talk to the Arduino
+                          UNO over USB (COM3, 9600 baud): "serial in" receives the
+                          DATA,left,right,temp,angle messages, "serial out" sends
+                          MODE and ANGLE commands back to the board.
+ 
+
+Everything else used is a core Node-RED node (function, change, inject, debug),
+which comes built in and needs no installation.
+ 
